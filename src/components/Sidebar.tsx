@@ -8,27 +8,35 @@ import {
   CreditCard, 
   Settings,
   LogOut,
-  Shield
+  Shield,
+  LayoutDashboard
 } from 'lucide-react';
 import { cn } from '../lib/utils';
 import { motion } from 'motion/react';
 
 const navItems = [
-  { icon: BarChart3, label: 'Dashboard', path: '/' },
+  { icon: LayoutDashboard, label: 'Dashboard', path: '/' },
   { icon: Users, label: 'Drivers', path: '/drivers' },
   { icon: Shield, label: 'Users', path: '/users' },
   { icon: Car, label: 'Rides', path: '/rides' },
   { icon: Package, label: 'Deliveries', path: '/deliveries' },
   { icon: CreditCard, label: 'Payments', path: '/payments' },
+  { icon: Settings, label: 'Admins', path: '/admins' },
 ];
 
 export function Sidebar() {
+  const handleLogout = () => {
+    localStorage.removeItem('admin_token');
+    localStorage.removeItem('admin_user');
+    window.location.href = '/login';
+  };
+
   return (
     <aside className="w-64 bg-slate-900 text-white flex flex-col h-screen sticky top-0 border-r border-slate-800">
       <div className="p-6 border-b border-slate-800">
         <div className="flex items-center gap-3">
-          <div className="w-8 h-8 bg-blue-500 rounded-lg flex items-center justify-center font-bold text-white shadow-lg">U</div>
-          <span className="font-sans font-semibold text-lg tracking-tight text-white">UberAdmin v2.0</span>
+          <div className="w-8 h-8 bg-blue-500 rounded-lg flex items-center justify-center font-bold text-white shadow-lg">L7</div>
+          <span className="font-sans font-semibold text-lg tracking-tight text-white">LAKE7 ADMIN</span>
         </div>
       </div>
 
@@ -60,7 +68,10 @@ export function Sidebar() {
       </div>
       
       <div className="p-4 mt-auto border-t border-slate-800">
-        <button className="flex items-center gap-3 px-4 py-3 w-full rounded-lg text-slate-400 hover:text-rose-400 hover:bg-rose-400/5 transition-colors">
+        <button 
+          onClick={handleLogout}
+          className="flex items-center gap-3 px-4 py-3 w-full rounded-lg text-slate-400 hover:text-rose-400 hover:bg-rose-400/5 transition-colors"
+        >
           <LogOut size={20} />
           <span className="font-sans text-sm font-medium">Log Out</span>
         </button>
