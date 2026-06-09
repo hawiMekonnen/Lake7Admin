@@ -20,6 +20,7 @@ export interface User {
   phoneNumber: string;
   totalRides: number;
   totalDeliveries: number;
+  role?: string;
 }
 
 export interface Ride {
@@ -57,5 +58,29 @@ export interface Stats {
   totalRides: number;
   totalUsers: number;
   activeRides: number;
+}
+
+export interface Restaurant {
+  id: string;
+  name: string;
+  email: string;
+  phoneNumber: string;
+  address: string;
+  description: string;
+  imageUrl?: string;
+  category: string;
+  isActive: boolean;
+}
+
+export interface Order {
+  id: string;
+  user: string;
+  deliveryId?: string;
+  totalAmount: number;
+  status: string;
+  createdAt: string;
+  pickup: string;
+  dropoff: string;
+  cyclist: string;
 }
 

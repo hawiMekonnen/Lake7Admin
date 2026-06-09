@@ -9,7 +9,9 @@ import {
   Settings,
   LogOut,
   Shield,
-  LayoutDashboard
+  LayoutDashboard,
+  Store,
+  ClipboardList
 } from 'lucide-react';
 import { cn } from '../lib/utils';
 import { motion } from 'motion/react';
@@ -20,6 +22,8 @@ const navItems = [
   { icon: Shield, label: 'Users', path: '/users' },
   { icon: Car, label: 'Rides', path: '/rides' },
   { icon: Package, label: 'Deliveries', path: '/deliveries' },
+  { icon: Store, label: 'Restaurants', path: '/restaurants' },
+  { icon: ClipboardList, label: 'Orders', path: '/orders' },
   { icon: CreditCard, label: 'Payments', path: '/payments' },
   { icon: Settings, label: 'Admins', path: '/admins' },
 ];
@@ -58,15 +62,6 @@ export function Sidebar() {
         ))}
       </nav>
 
-      <div className="p-4 bg-slate-950">
-        <p className="text-[10px] uppercase font-bold text-slate-500 mb-2 px-2">System Commands</p>
-        <code className="text-[11px] block bg-black p-3 rounded border border-slate-800 text-emerald-500 font-mono leading-relaxed">
-          npm run dev<br/>
-          ready on :3000<br/>
-          status: active
-        </code>
-      </div>
-      
       <div className="p-4 mt-auto border-t border-slate-800">
         <button 
           onClick={handleLogout}

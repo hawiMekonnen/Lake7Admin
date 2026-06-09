@@ -24,8 +24,8 @@ export function DriverList() {
     fetchDrivers();
   };
 
-  const handleSuspend = async (id: string) => {
-    await apiFetch('/drivers/suspend', { method: 'POST', body: JSON.stringify({ id }) });
+  const handleDelete = async (id: string) => {
+    await apiFetch(`/drivers/delete/${id}`, { method: 'DELETE' });
     fetchDrivers();
   };
 
@@ -101,8 +101,11 @@ export function DriverList() {
                           Suspend
                         </button>
                       )}
-                      <button className="px-3 py-1.5 bg-slate-200 text-slate-600 text-[10px] font-bold rounded uppercase hover:bg-slate-300 transition-colors">
-                        View Docs
+                      <button
+                        onClick={() => handleDelete(driver.id)}
+                        className="px-3 py-1.5 bg-red-100 text-red-600 text-[10px] font-bold rounded uppercase hover:bg-red-200 transition-colors"
+                      >
+                        Delete
                       </button>
                     </div>
                   </td>

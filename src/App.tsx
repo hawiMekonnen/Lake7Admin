@@ -8,6 +8,8 @@ import { RideList } from './components/RideList';
 import { DeliveryList } from './components/DeliveryList';
 import { PaymentList } from './components/PaymentList';
 import { AdminManagement } from './components/AdminManagement';
+import { RestaurantList } from './components/RestaurantList';
+import { OrderList } from './components/OrderList';
 import { Login } from './components/Login';
 import { motion, AnimatePresence } from 'motion/react';
 import { Search, Loader2, User as UserIcon, LogOut } from 'lucide-react';
@@ -49,6 +51,8 @@ export default function App() {
                 <Route path="/deliveries" element={<PageWrapper><DeliveryList /></PageWrapper>} />
                 <Route path="/payments" element={<PageWrapper><PaymentList /></PageWrapper>} />
                 <Route path="/admins" element={<PageWrapper><AdminManagement /></PageWrapper>} />
+                <Route path="/restaurants" element={<PageWrapper><RestaurantList /></PageWrapper>} />
+                <Route path="/orders" element={<PageWrapper><OrderList /></PageWrapper>} />
                 <Route path="/login" element={<Navigate to="/" replace />} />
               </Routes>
             </AnimatePresence>
